@@ -37,6 +37,7 @@ private func outputContainsExpectedValues(_ output: String) -> Bool {
     && output.contains("Swift saw class: NSString")
     && output.contains("Swift saw class: NSObject")
     && output.contains("Swift verified GNUstep selectors")
+    && output.contains("Swift verified GNUstep metadata and lifetime")
 }
 
 @Test("Swift Testing runs the GNUstep Objective-C demo")

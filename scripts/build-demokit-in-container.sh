@@ -35,9 +35,11 @@ echo "$PREFIX"
 
 OBJCFLAGS="$("$PREFIX/bin/gnustep-config" --objc-flags)"
 BASELIBS="$("$PREFIX/bin/gnustep-config" --base-libs)"
+read -r -a OBJCFLAG_ARRAY <<< "$OBJCFLAGS"
+read -r -a BASELIB_ARRAY <<< "$BASELIBS"
 
 echo "== Build Objective-C demo library =="
-"$TOOLCHAIN/bin/clang" $OBJCFLAGS \
+"$TOOLCHAIN/bin/clang" "${OBJCFLAG_ARRAY[@]}" \
   -fobjc-runtime=gnustep-2.0 \
   -fobjc-arc \
   -fblocks \
@@ -49,22 +51,15 @@ echo "== Build Objective-C demo library =="
   -o "$BUILD_DIR/ObjCGreeter.o"
 
 "$TOOLCHAIN/bin/clang" \
-  -fPIC \
-  -I"$PREFIX/include" \
-  -c "$DEMO_DIR/ObjCInteropShim.c" \
-  -o "$BUILD_DIR/ObjCInteropShim.o"
-
-"$TOOLCHAIN/bin/clang" \
-  -shared "$BUILD_DIR/ObjCGreeter.o" "$BUILD_DIR/ObjCInteropShim.o" \
+  -shared "$BUILD_DIR/ObjCGreeter.o" \
   -o "$BUILD_DIR/libObjCDemoKit.so" \
-  $BASELIBS \
+  "${BASELIB_ARRAY[@]}" \
   -L"$PREFIX/lib" \
   -lobjc \
   -lBlocksRuntime \
   -ldispatch \
   -Wl,-rpath,"$PREFIX/lib"
 
-read -r -a OBJCFLAG_ARRAY <<< "$OBJCFLAGS"
 SWIFT_XCC=()
 for flag in "${OBJCFLAG_ARRAY[@]}"; do
   SWIFT_XCC+=(-Xcc "$flag")
@@ -94,6 +89,7 @@ echo "== Build Swift executable =="
   -Xlinker -rpath \
   -Xlinker "$PREFIX/lib" \
   "$ROOT_DIR/Sources/GNUstepObjCDemo/SelectorChecks.swift" \
+  "$ROOT_DIR/Sources/GNUstepObjCDemo/MetadataChecks.swift" \
   "$ROOT_DIR/Sources/GNUstepObjCDemo/main.swift" \
   -o "$BUILD_DIR/GNUstepObjCDemo"
 

@@ -35,8 +35,6 @@ let package = Package(
       path: "DemoKit",
       sources: [
         "ObjCGreeter.m",
-        // Known runtime workaround tracked by OpenSwiftProject/swift#2.
-        "ObjCInteropShim.c",
       ],
       publicHeadersPath: ".",
       cSettings: [
@@ -48,8 +46,6 @@ let package = Package(
       dependencies: ["ObjCDemoKit"],
       path: "Sources/GNUstepObjCDemo",
       swiftSettings: [
-        // Cross-cutting allocation gate tracked by swift#2 and swift#3.
-        .define("OPEN_SWIFT_DEMOKIT_FACTORY_ISOLATION"),
         .unsafeFlags([
           "-Xfrontend", "-enable-objc-interop",
           "-Xfrontend", "-objc-runtime-vendor=gnustep",

@@ -40,10 +40,27 @@
 
 @end
 
-ObjCGreeter *MakeObjCGreeter(void) {
-  return [[ObjCGreeter alloc] init];
-}
-
 const char *ObjCDemoClassName(Class cls) {
   return class_getName(cls);
+}
+
+static NSUInteger metadataProbeLiveCount;
+
+@implementation ObjCMetadataProbe
+- (instancetype)init {
+  self = [super init];
+  if (self) ++metadataProbeLiveCount;
+  return self;
+}
+- (void)dealloc {
+  --metadataProbeLiveCount;
+}
+@end
+
+ObjCMetadataProbe *MakeObjCMetadataProbe(void) {
+  return [[ObjCMetadataProbe alloc] init];
+}
+
+NSUInteger ObjCMetadataProbeLiveCount(void) {
+  return metadataProbeLiveCount;
 }

@@ -13,7 +13,11 @@
 
 @end
 
-ObjCGreeter * _Nullable MakeObjCGreeter(void);
-
 // Exercise class references across the package and GNUstep Foundation library.
 const char * _Nonnull ObjCDemoClassName(Class _Nonnull cls);
+
+// A separate class makes generic value-witness ownership observable.
+@interface ObjCMetadataProbe : NSObject
+@end
+ObjCMetadataProbe * _Nonnull MakeObjCMetadataProbe(void) NS_RETURNS_RETAINED;
+NSUInteger ObjCMetadataProbeLiveCount(void);
